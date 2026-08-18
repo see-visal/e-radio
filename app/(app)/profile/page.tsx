@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   Camera,
@@ -44,9 +45,16 @@ export default function ProfilePage() {
           <div>
             <div className="flex items-center gap-4">
               <div className="relative shrink-0">
-                <span className="grid h-16 w-16 animate-pop-in place-items-center rounded-full bg-brand-gradient text-[18px] font-bold text-white shadow-float">
-                  {user.initials}
-                </span>
+                <div className="relative h-16 w-16 animate-pop-in overflow-hidden rounded-full bg-brand-gradient shadow-float ring-2 ring-card">
+                  <Image
+                    src="/images/profile.png"
+                    alt={`${user.name} profile picture`}
+                    fill
+                    sizes="64px"
+                    className="object-cover"
+                    priority
+                  />
+                </div>
                 <span className="absolute -right-0.5 -bottom-0.5 grid h-6 w-6 place-items-center rounded-full bg-card text-ink-soft ring-1 ring-line">
                   <Camera className="h-3.5 w-3.5" aria-hidden />
                 </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { Bell, ChevronLeft, ChevronRight, Search } from "lucide-react";
 
@@ -75,9 +76,15 @@ export function TopBar() {
       <Link
         href="/profile"
         aria-label={t("profile")}
-        className="grid h-10 w-10 place-items-center rounded-full bg-brand-gradient text-[13px] font-bold text-white shadow-float transition-transform duration-300 hover:scale-105"
+        className="relative h-10 w-10 overflow-hidden rounded-full bg-brand-gradient shadow-float transition-transform duration-300 hover:scale-105"
       >
-        {user.initials}
+        <Image
+          src="/images/profile.png"
+          alt={`${user.name} profile picture`}
+          fill
+          sizes="40px"
+          className="object-cover"
+        />
       </Link>
     </header>
   );

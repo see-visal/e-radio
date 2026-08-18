@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Bell } from "lucide-react";
 
 import {
@@ -55,9 +56,15 @@ export default function DiscoverPage() {
       <Container className="flex items-center gap-3 pt-6 lg:hidden">
         <Link
           href="/profile"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-gradient text-[13px] font-bold text-white shadow-float"
+          className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-brand-gradient shadow-float"
         >
-          {user.initials}
+          <Image
+            src="/images/profile.png"
+            alt={`${user.name} profile picture`}
+            fill
+            sizes="44px"
+            className="object-cover"
+          />
         </Link>
         <div className="min-w-0 flex-1">
           <p className="text-[12px] text-ink-faint">{hello}</p>
