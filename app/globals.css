@@ -1,26 +1,487 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------ *
+ * E-Radio design tokens
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Brand ramp — pulled from the splash gradient (violet -> blue) */
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: #e6e0ff;
+  --color-brand-200: #cec4ff;
+  --color-brand-300: #ad9cfb;
+  --color-brand-400: #8b5cf6;
+  --color-brand-500: #7a5af0;
+  --color-brand-600: #6366f1;
+  --color-brand-700: #5573f2;
+  --color-brand-800: #4f7cf7;
+  --color-brand-900: #3f63d6;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-violet: #8b5cf6;
+  --color-indigo: #6a6cf1;
+  --color-azure: #4f7cf7;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Neutrals — indirected through runtime vars so the theme can swap them */
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-elevated: var(--elevated);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+
+  /* Accents used by the genre grid */
+  --color-accent-red: #ef4444;
+  --color-accent-orange: #f97316;
+  --color-accent-amber: #f5b544;
+  --color-accent-green: #22c55e;
+  --color-accent-teal: #14b8a6;
+  --color-accent-sky: #3b82f6;
+
+  --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 10px 30px -12px rgb(14 17 34 / 0.18);
+  --shadow-float: 0 22px 50px -18px rgb(79 124 247 / 0.55);
+
+  /* ---------------------------------------------------------------- *
+   * Motion — the whole mockup is animated with these
+   * ---------------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-fade-in: fade-in 500ms var(--ease-out-expo) both;
+  --animate-fade-up: fade-up 700ms var(--ease-out-expo) both;
+  --animate-fade-down: fade-down 700ms var(--ease-out-expo) both;
+  --animate-pop-in: pop-in 620ms var(--ease-spring) both;
+  --animate-slide-up: slide-up 520ms var(--ease-out-expo) both;
+  --animate-slide-left: slide-left 620ms var(--ease-out-expo) both;
+  --animate-slide-right: slide-right 620ms var(--ease-out-expo) both;
+  --animate-curtain-out: curtain-out 700ms var(--ease-out-expo) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-breathe: breathe 4.5s ease-in-out infinite;
+  --animate-halo: halo 2.6s ease-out infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-marquee: marquee 14s linear infinite;
+  --animate-eq: eq 900ms ease-in-out infinite alternate;
+  --animate-drift: drift 22s ease-in-out infinite;
+  --animate-blink: blink 1.6s ease-in-out infinite;
+
+  /* ---------------------------------------------------------------- *
+   * Stage motion — transcribed from public/Record_2026_08_19…mp4
+   *
+   * The reference treats the brand gradient as a fixed stage: it never
+   * animates. Everything else is a white sheet moving across it. The
+   * launch move is one continuous 1.6s gesture:
+   *
+   *   0.00s  splash glyph dissolves in place, gradient untouched
+   *   0.24s  headline rises on the gradient, in white
+   *   0.55s  the sheet sweeps in from off-screen top-right …
+   *   0.75s  … and lands full-bleed; headline flips to dark ink
+   *   1.17s  the sheet retracts to its resting slant, uncovering the
+   *          gradient footer; headline flips back to white
+   *   1.60s  sheet and app icon settle into a slow idle sway
+   *
+   * The headline never moves through any of that — only its colour
+   * changes as the sheet's edge passes over it. That trick is what makes
+   * the reference read as one object rather than two screens.
+   * ---------------------------------------------------------------- */
+
+  /* Slow to commit, quick across, soft on landing — the sheet's travel. */
+  --ease-sheet: cubic-bezier(0.62, 0.01, 0.2, 1);
+  /* A hair of overshoot so the retract settles rather than stops. */
+  --ease-settle: cubic-bezier(0.22, 0.9, 0.24, 1.02);
+
+  --animate-splash-dissolve: splash-dissolve 460ms ease-out both;
+  --animate-sheet-sweep-out: sheet-sweep-out 620ms var(--ease-sheet) both;
+  --animate-stage-copy-lead: stage-copy-lead 1600ms linear both;
+  --animate-stage-copy-ink: stage-copy-ink 1600ms linear both;
+  /* Skip rides on the sheet, so it can arrive while the sheet still covers
+     the screen. The footer sits on the gradient and must wait for the sheet to
+     move off it — arriving early would put white type on white. */
+  --animate-stage-chrome-in: stage-chrome-in 620ms var(--ease-out-expo) 900ms both;
+  --animate-stage-footer-in: stage-chrome-in 620ms var(--ease-out-expo) 1400ms both;
+  --animate-stage-content-forward: stage-content-forward 620ms var(--ease-out-expo) both;
+  --animate-stage-content-reverse: stage-content-reverse 620ms var(--ease-out-expo) both;
+
+  /* The splash glyph leaves by dissolving where it stands. Nothing slides,
+     nothing scales — the gradient behind it is the same gradient the
+     onboarding uses, so the handoff is invisible. */
+  @keyframes splash-dissolve {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  /* The hero move. `scaleY` is doing double duty: it stretches the sheet to
+     cover the viewport at the midpoint, and it elongates the bottom-left
+     radius into the long soft curve the reference leads with. */
+  @keyframes sheet-sweep-in {
+    0% {
+      animation-timing-function: var(--ease-sheet);
+      transform: translate3d(116%, -78%, 0) rotate(-12deg) scaleY(var(--sheet-cover));
+    }
+    38% {
+      animation-timing-function: linear;
+      transform: translate3d(0, 0, 0) rotate(0deg) scaleY(var(--sheet-cover));
+    }
+    68% {
+      animation-timing-function: var(--ease-settle);
+      transform: translate3d(0, 0, 0) rotate(0deg) scaleY(var(--sheet-cover));
+    }
+    100% { transform: translate3d(0, 0, 0) rotate(var(--sheet-tilt)) scaleY(1); }
+  }
+
+  /* Leaving reverses the arrival: back up the same diagonal it came down. */
+  @keyframes sheet-sweep-out {
+    0% { transform: translate3d(0, 0, 0) rotate(var(--sheet-tilt)) scaleY(1); }
+    30% { transform: translate3d(0, 0, 0) rotate(0deg) scaleY(var(--sheet-cover)); }
+    100% { transform: translate3d(116%, -78%, 0) rotate(-12deg) scaleY(var(--sheet-cover)); }
+  }
+
+  /* The icon rides in on the sheet, over-rotated, and unwinds onto the
+     sheet's own plane — which is why it rests at `--sheet-tilt`, not 0. */
+  @keyframes sheet-icon-in {
+    0% {
+      animation-timing-function: var(--ease-sheet);
+      opacity: 0;
+      transform: translate3d(62%, -48%, 0) rotate(-24deg) scale(1.14);
+    }
+    20% { opacity: 1; }
+    38% {
+      animation-timing-function: var(--ease-settle);
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(-14deg) scale(1);
+    }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--sheet-tilt)) scale(1); }
+  }
+
+  /* Half of the duotone headline: white, on the gradient. It is on screen
+     before the sheet arrives, hides while the sheet covers it, and returns
+     the moment the sheet's edge sweeps back past it. */
+  @keyframes stage-copy-lead {
+    0% { opacity: 0; transform: translate3d(0, 18px, 0); }
+    19% { opacity: 1; transform: none; }
+    37% { opacity: 1; transform: none; }
+    47% { opacity: 0; transform: none; }
+    75% { opacity: 0; transform: none; }
+    86% { opacity: 1; transform: none; }
+    100% { opacity: 1; transform: none; }
+  }
+
+  /* The other half: dark ink, alive only for the span the sheet covers it. */
+  @keyframes stage-copy-ink {
+    0%, 44% { opacity: 0; }
+    53% { opacity: 1; }
+    73% { opacity: 1; }
+    83% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* Shared by Skip and by the footer actions; only their delays differ. */
+  @keyframes stage-chrome-in {
+    from { opacity: 0; transform: translate3d(0, 10px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Slide-to-slide swaps: the sheet holds still, only its contents travel,
+     along the same diagonal the sheet itself arrived on. */
+  @keyframes stage-content-forward {
+    from { opacity: 0; transform: translate3d(42px, -34px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes stage-content-reverse {
+    from { opacity: 0; transform: translate3d(-42px, 34px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Idle. Both start from exactly where the entrance left off, so they can
+     take over without a seam. */
+  @keyframes sheet-sway {
+    0%, 100% { transform: rotate(var(--sheet-tilt)); }
+    50% { transform: rotate(calc(var(--sheet-tilt) + 1.1deg)); }
+  }
+  @keyframes icon-drift {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--sheet-tilt)); }
+    50% { transform: translate3d(0, -10px, 0) rotate(calc(var(--sheet-tilt) + 2.2deg)); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translate3d(0, 20px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-down {
+    from { opacity: 0; transform: translate3d(0, -18px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop-in {
+    0% { opacity: 0; transform: scale(0.72); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translate3d(0, 100%, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-left {
+    from { opacity: 0; transform: translate3d(36px, 0, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-right {
+    from { opacity: 0; transform: translate3d(-36px, 0, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes curtain-out {
+    0% { opacity: 1; transform: scale(1); clip-path: circle(140% at 50% 50%); }
+    100% { opacity: 0; transform: scale(1.08); clip-path: circle(0% at 50% 50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.55; }
+    50% { transform: scale(1.12); opacity: 0.85; }
+  }
+  @keyframes halo {
+    0% { transform: scale(0.85); opacity: 0.55; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+  @keyframes shimmer {
+    from { background-position: -180% 0; }
+    to { background-position: 180% 0; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes eq {
+    0% {
+      transform: scaleY(0.2);
+      opacity: 0.58;
+    }
+    52% {
+      transform: scaleY(0.72);
+      opacity: 0.86;
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    33% { transform: translate3d(6%, -8%, 0) scale(1.12); }
+    66% { transform: translate3d(-7%, 5%, 0) scale(0.94); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
   }
 }
 
+/* ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ *
+ * Themes. `data-theme` is written by the app provider; the light values
+ * live on bare `:root` so the very first paint is never unstyled.
+ * ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+
+  --surface: #f6f7fb;
+  --card: #ffffff;
+  --elevated: #ffffff;
+  --ink: #0e1122;
+  --ink-soft: #565b73;
+  --ink-faint: #8b90a6;
+  --line: #e8eaf2;
+  --brand-50: #f2efff;
+
+  /* --- Resting geometry of the onboarding sheet ---------------------
+   * Measured off the reference recording: the sheet bleeds past the top
+   * and right, sits rotated a few degrees counter-clockwise, and crosses
+   * the screen around two thirds down with one oversized bottom-left
+   * corner. The rotation is what opens the gradient wedge down the left
+   * edge — there is no separate left inset. ---------------------------- */
+  --sheet-tilt: -3.5deg;
+  --sheet-radius: 3.25rem;
+  --sheet-bleed-top: -9%;
+  --sheet-bleed-left: 0%;
+  --sheet-bleed-right: -6%;
+  /* Vertical stretch that takes the sheet to full-bleed at the midpoint of
+     the sweep. Anything at or above ~1.5 covers; the surplus only lengthens
+     the leading curve. */
+  --sheet-cover: 1.62;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface: #0b0d16;
+  --card: #141827;
+  --elevated: #1c2133;
+  --ink: #f2f4fb;
+  --ink-soft: #a6adc4;
+  --ink-faint: #767e96;
+  --line: #262c40;
+  --brand-50: #1d1b38;
+}
+
+html {
+  /* Sticky headers sit under the desktop top bar, so offset anchor scrolling. */
+  scroll-padding-top: 5rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Brand gradient used by the splash, onboarding and every CTA */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(160deg, #8b5cf6 0%, #6a6cf1 48%, #4f7cf7 100%);
+}
+
+@utility bg-brand-gradient-r {
+  background-image: linear-gradient(100deg, #8b5cf6 0%, #6a6cf1 50%, #4f7cf7 100%);
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(100deg, #8b5cf6 0%, #4f7cf7 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+/* Squircle used for app-icon style artwork */
+@utility squircle {
+  border-radius: 30%;
+}
+
+@utility glass {
+  background-color: color-mix(in srgb, #ffffff 14%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+@utility skeleton {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-line) 0%,
+    var(--color-elevated) 40%,
+    var(--color-line) 80%
+  );
+  background-size: 220% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Keeps the horizontal snap rails feeling native */
+@utility rail {
+  display: flex;
+  gap: 0.875rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+}
+
+/* The fixed stage every launch screen is played on. Measured straight off
+   the reference: a purely vertical ramp, violet to blue. Distinct from
+   `bg-brand-gradient`, which stays diagonal for icons, chips and CTAs. */
+@utility bg-brand-stage {
+  background-image: linear-gradient(180deg, #8b6cf7 0%, #6d6ef2 50%, #5182f8 100%);
+}
+
+/* The white onboarding sheet. The resting pose is declared here rather than
+   left to an animation's fill, so the slant is right on first paint and
+   still right when motion is turned off. */
+.brand-sheet {
+  position: absolute;
+  top: var(--sheet-bleed-top);
+  right: var(--sheet-bleed-right);
+  bottom: 0;
+  left: var(--sheet-bleed-left);
+  border-radius: 0 0 0 var(--sheet-radius);
+  background: var(--color-surface);
+  transform-origin: 50% 0;
+  transform: rotate(var(--sheet-tilt));
+  box-shadow: 0 34px 60px -34px rgb(10 12 30 / 0.55);
+  will-change: transform;
+}
+
+/* SVG bars need an explicit transform box. Tailwind's `origin-center` is
+   correct for HTML elements, but browsers disagree about its reference box
+   on SVG rectangles, which can make the active logo look frozen. */
+.logo-wave-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.logo-wave-bar--active {
+  animation: eq 900ms ease-in-out infinite alternate;
+}
+
+/* Resting motion from the reference onboarding frame. The icon keeps the
+   sheet's slight tilt while gently lifting and settling, so the first slide
+   remains visibly active after the entrance sweep has finished. */
+.onboarding-app-icon--active {
+  animation: onboarding-icon-float 5.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes onboarding-icon-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3.5deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(-1.5deg);
+  }
+}
+
+/* Entrance and idle in a single `animation` declaration — as two Tailwind
+   `animate-*` utilities they would each write the shorthand and the second
+   would erase the first. So these four rules, not the theme tokens, are where
+   the sheet's and icon's timings live. The idle carries no fill, so it stays
+   inert until its delay elapses; until then the entrance's forwards fill holds
+   the pose, and the idle's first keyframe repeats it exactly. */
+.brand-sheet--enter {
+  animation:
+    sheet-sweep-in 1360ms var(--ease-sheet) 240ms both,
+    sheet-sway 7.5s ease-in-out 1600ms infinite;
+}
+
+.brand-sheet--idle {
+  animation: sheet-sway 7.5s ease-in-out infinite;
+}
+
+.stage-icon--enter {
+  animation:
+    sheet-icon-in 1360ms var(--ease-sheet) 240ms both,
+    icon-drift 6.4s ease-in-out 1600ms infinite;
+}
+
+.stage-icon--idle {
+  animation: icon-drift 6.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
