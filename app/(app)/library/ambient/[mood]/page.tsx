@@ -53,6 +53,7 @@ export default async function AmbientMoodPage({
               item={item}
               index={index}
               queue={tracks.map((i) => i.id)}
+              showPlayButton={false}
             />
           ))}
         </div>
