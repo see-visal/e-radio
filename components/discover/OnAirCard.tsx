@@ -1,15 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { Loader2, Pause, Play, Share2 } from "lucide-react";
+import { Loader2, Pause, Play } from "lucide-react";
 
-import { cn, formatCount } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { programToPlayable } from "@/lib/media";
 import { usePlayer } from "@/components/providers/PlayerProvider";
 import { Artwork } from "@/components/ui/Artwork";
-import { Waveform } from "@/components/ui/Equalizer";
-import { ShareSheet } from "@/components/player/PlayerSheets";
 import type { Program } from "@/types";
 
 /** The hero card that opens Discover — whatever is on air right now. */
@@ -17,13 +14,14 @@ export function OnAirCard({
   program,
   queue,
   className,
+  showPlayButton = true,
 }: {
   program: Program;
   queue?: string[];
   className?: string;
+  showPlayButton?: boolean;
 }) {
   const { play, toggle, current, isPlaying, loading } = usePlayer();
-  const [shareOpen, setShareOpen] = useState(false);
   const item = programToPlayable(program);
   const isCurrent = current?.id === program.id;
   const playingHere = isCurrent && isPlaying;
@@ -37,81 +35,77 @@ export function OnAirCard({
           className,
         )}
       >
-      <Link href={`/play/${program.id}`} className="relative block h-full">
-      <Artwork
-        gradient={program.cover}
-        pattern={program.pattern}
-        seed={program.id}
-        rounded="rounded-3xl"
-        position="absolute"
-        className="inset-0 h-full w-full"
-      />
+        <Link href={`/play/${program.id}`} className="relative block h-full">
+          <Artwork
+            gradient={program.cover}
+            pattern={program.pattern}
+            seed={program.id}
+            rounded="rounded-3xl"
+            position="absolute"
+            className="inset-0 h-full w-full"
+          />
 
-      <Waveform
-        active={playingHere}
-        className="absolute inset-x-6 top-1/2 h-10 -translate-y-1/2 text-white/25"
-      />
+          <div
+            className="pointer-events-none absolute right-6 bottom-5 z-10 flex h-7 w-9 items-end justify-between"
+            aria-hidden
+          >
+            {[38, 62, 100, 72, 46].map((height, index) => (
+              <span
+                key={height}
+                className="w-0.5 origin-bottom rounded-full bg-brand-400 shadow-[0_0_4px_rgba(139,92,246,0.75)] animate-eq"
+                style={{
+                  height: `${height}%`,
+                  animationDelay: `${index * 120}ms`,
+                }}
+              />
+            ))}
+          </div>
 
-      <div className="relative flex h-full flex-col justify-between p-5 text-white lg:p-7">
-        <div className="flex items-start justify-between gap-3">
+          <div className="relative flex h-full flex-col justify-between p-5 text-white lg:p-7">
+        <div className="flex justify-end">
           {program.isLive && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500 px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-white animate-blink" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500 px-3.5 py-1.5 text-[14px] font-semibold uppercase shadow-card md:px-4 md:py-2 md:text-[18px]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-white md:h-2 md:w-2" />
               Live
             </span>
           )}
-          <span className="rounded-full bg-black/30 px-2.5 py-1 text-[11px] font-medium backdrop-blur-md">
-            {formatCount(program.listening)} listening
-          </span>
         </div>
 
         <div>
-          <h3 className="text-[22px] leading-tight font-bold lg:text-[28px]">
+          <h3 className="text-[28px] leading-tight font-semibold lg:text-[40px]">
             {program.title}
           </h3>
-          <p className="mt-0.5 text-[12.5px] text-white/80 lg:text-[14px]">
+          <p className="mt-2 text-[18px] text-white/80 lg:text-[30px]">
             {program.category} • {program.start} - {program.end}
           </p>
 
-          <div className="mt-4 flex items-center gap-3">
-            <button
-              type="button"
-              onClick={(event) => {
-                event.preventDefault();
-                if (isCurrent) toggle();
-                else play(item.id, queue);
-              }}
-              aria-label={playingHere ? "Pause" : `Play ${program.title}`}
-              className="grid h-12 w-12 place-items-center rounded-full bg-white text-brand-600 shadow-float transition-transform duration-400 ease-spring group-hover:scale-105 active:scale-95"
-            >
-              {isCurrent && loading ? (
-                <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
-              ) : playingHere ? (
-                <Pause className="h-5 w-5 fill-current" aria-hidden />
-              ) : (
-                <Play className="h-5 w-5 translate-x-px fill-current" aria-hidden />
-              )}
-            </button>
-            <span className="text-[12.5px] text-white/75">{program.host}</span>
+          <div className="mt-5 flex items-center gap-3">
+            {showPlayButton && (
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.preventDefault();
+                  if (isCurrent) toggle();
+                  else play(item.id, queue);
+                }}
+                aria-label={playingHere ? "Pause" : `Play ${program.title}`}
+                className="grid h-11 w-11 place-items-center rounded-full bg-brand-500 text-white shadow-float transition-transform duration-300 ease-spring group-hover:scale-105 active:scale-95 md:h-14 md:w-14"
+                  >
+                    {isCurrent && loading ? (
+                      <Loader2 className="h-5 w-5 animate-spin md:h-6 md:w-6" aria-hidden />
+                    ) : playingHere ? (
+                      <Pause className="h-5 w-5 fill-current md:h-6 md:w-6" aria-hidden />
+                    ) : (
+                      <Play className="h-5 w-5 translate-x-px fill-current md:h-6 md:w-6" aria-hidden />
+                    )}
+                  </button>
+                )}
+                <span className="text-[16px] font-semibold md:text-[20px]">Listen Live</span>
           </div>
         </div>
+          </div>
+        </Link>
       </div>
-      </Link>
-      <button
-        type="button"
-        onClick={() => setShareOpen(true)}
-        aria-label={`Share ${program.title}`}
-        className="absolute right-5 bottom-5 z-10 grid h-10 w-10 place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/30 transition-transform duration-300 active:scale-90"
-      >
-        <Share2 className="h-4 w-4" aria-hidden />
-      </button>
-      </div>
-
-      <ShareSheet
-        open={shareOpen}
-        onClose={() => setShareOpen(false)}
-        item={item}
-      />
     </>
   );
 }

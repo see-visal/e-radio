@@ -67,12 +67,14 @@ export function PosterCard({
   index = 0,
   className,
   compact = false,
+  showPlayButton = true,
 }: {
   item: Playable;
   queue?: string[];
   index?: number;
   className?: string;
   compact?: boolean;
+  showPlayButton?: boolean;
 }) {
   const { current, isPlaying } = usePlayer();
   const isCurrent = current?.id === item.id;
@@ -123,11 +125,13 @@ export function PosterCard({
         </p>
       </div>
 
-      <PlayDisc
-        item={item}
-        queue={queue}
-        className="absolute top-3 right-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 max-lg:opacity-100"
-      />
+      {showPlayButton && (
+        <PlayDisc
+          item={item}
+          queue={queue}
+          className="absolute top-3 right-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 max-lg:opacity-100"
+        />
+      )}
     </Link>
   );
 }
@@ -141,15 +145,18 @@ export function MediaTile({
   queue,
   index = 0,
   className,
+  showPlayButton = true,
 }: {
   item: Playable;
   queue?: string[];
   index?: number;
   className?: string;
+  showPlayButton?: boolean;
 }) {
   return (
     <Link
       href={detailHref(item)}
+      aria-label={item.imageSrc ? item.title : undefined}
       style={{ animationDelay: stagger(index, 50) }}
       className={cn(
         "group block animate-fade-up transition-transform duration-500 ease-spring hover:-translate-y-1",
@@ -165,17 +172,25 @@ export function MediaTile({
           rounded="rounded-2xl"
           className="aspect-square w-full"
         />
-        <PlayDisc
-          item={item}
-          queue={queue}
-          className="absolute right-2.5 bottom-2.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 max-lg:opacity-100"
-        />
+        {showPlayButton && (
+          <PlayDisc
+            item={item}
+            queue={queue}
+            className="absolute right-2.5 bottom-2.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 max-lg:opacity-100"
+          />
+        )}
       </div>
 
-      <p className="mt-2 line-clamp-2 text-[13.5px] leading-snug font-semibold text-ink">
-        {item.title}
-      </p>
-      <p className="mt-0.5 truncate text-[11.5px] text-ink-faint">{item.subtitle}</p>
+      {!item.imageSrc && (
+        <>
+          <p className="mt-2 line-clamp-2 text-[13.5px] leading-snug font-semibold text-ink">
+            {item.title}
+          </p>
+          <p className="mt-0.5 truncate text-[11.5px] text-ink-faint">
+            {item.subtitle}
+          </p>
+        </>
+      )}
     </Link>
   );
 }

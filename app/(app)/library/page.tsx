@@ -120,7 +120,7 @@ export default function LibraryPage() {
               key={mood.id}
               mood={mood}
               index={index}
-              className="h-20 lg:h-24"
+              className="aspect-[2.08]"
             />
           ))}
         </div>

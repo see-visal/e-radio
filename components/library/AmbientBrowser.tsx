@@ -24,7 +24,7 @@ export function AmbientBrowser() {
               key={`${mood.id}-${index}`}
               mood={mood}
               index={index}
-              className="h-20 lg:h-32"
+              className="aspect-[2.08]"
             />
           ))}
         </div>

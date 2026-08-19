@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Bell } from "lucide-react";
+import { Bell, Mic } from "lucide-react";
 
 import {
   forYouEpisodeIds,
@@ -84,16 +84,16 @@ export default function DiscoverPage() {
 
       {/* ---- On Air ---- */}
       <Container className="pt-5 lg:pt-8">
-        <div className="mb-3 flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-red-500 animate-blink" />
-          <h2 className="text-[16px] font-bold text-ink lg:text-[21px]">
+        <div className="mb-5 flex items-center gap-3">
+          <Mic className="h-7 w-7 text-ink lg:h-8 lg:w-8" aria-hidden />
+          <h2 className="text-[25px] font-bold text-ink lg:text-[30px]">
             {t("onAir")}
           </h2>
         </div>
         <OnAirCard
           program={onAirProgram}
           queue={[onAirProgram.id, ...trending.map((i) => i.id)]}
-          className="h-52 lg:h-64"
+          className="aspect-[1.75]"
         />
       </Container>
 
@@ -108,6 +108,7 @@ export default function DiscoverPage() {
               index={index}
               queue={forYou.map((i) => i.id)}
               compact
+              showPlayButton={false}
               className="h-32 w-32 shrink-0 snap-start lg:h-52 lg:w-auto lg:min-w-0"
             />
           ))}
@@ -186,6 +187,7 @@ export default function DiscoverPage() {
               item={item}
               index={index}
               queue={recommended.map((i) => i.id)}
+              showPlayButton={false}
               className="w-32 shrink-0 snap-start lg:w-auto lg:min-w-0"
             />
           ))}
@@ -199,13 +201,13 @@ export default function DiscoverPage() {
           href="/library/ambient"
           action={t("seeAll")}
         />
-        <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
           {ambientMoods.map((mood, index) => (
             <MoodTile
               key={mood.id}
               mood={mood}
               index={index}
-              className="h-20 lg:h-24"
+              className="aspect-[2.08]"
             />
           ))}
         </div>
