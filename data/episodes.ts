@@ -295,6 +295,7 @@ export const episodes: Episode[] = [
   },
   {
     id: "ep-alcohol-brain",
+    imageSrc: "/images/thumb-2-alcohol-brain.png",
     title: "Alcohol use can damage the brain, coordination and memory",
     category: "Skills, Reports",
     day: "Wed",
@@ -307,6 +308,7 @@ export const episodes: Episode[] = [
   },
   {
     id: "ep-modern-journalism",
+    imageSrc: "/images/thumb-3-modern-journalism.png",
     title: "Modern journalism aims to provide education, not just headlines",
     category: "Skills, Reports",
     day: "Thu",
@@ -319,6 +321,7 @@ export const episodes: Episode[] = [
   },
   {
     id: "ep-coursera",
+    imageSrc: "/images/thumb-1-tech-trends-2023.png",
     title: "The three most popular courses on Coursera in 2026",
     category: "Skills, Reports",
     day: "Wed",
@@ -331,6 +334,7 @@ export const episodes: Episode[] = [
   },
   {
     id: "ep-life-factors",
+    imageSrc: "/images/thumb-4-study-factors.png",
     title: "Important factors in building a life skill you will keep",
     category: "Life skills, knowledge",
     day: "Tue",
@@ -343,6 +347,7 @@ export const episodes: Episode[] = [
   },
   {
     id: "ep-philosophy",
+    imageSrc: "/images/thumb-5-philosophy.png",
     title: "Philosophy, core knowledge and how to argue well",
     category: "Skills, Reports",
     day: "Sun",

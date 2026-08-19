@@ -1,38 +1,30 @@
 "use client";
 
-import { useState } from "react";
-
-import { ambientMoods, ambientTracksOfMood } from "@/data/music";
-import { ambientToPlayable } from "@/lib/media";
+import { ambientMoods } from "@/data/music";
 import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { MediaRow } from "@/components/media/MediaRow";
-import { ChipRow } from "@/components/ui/Controls";
+import { MoodTile } from "@/components/library/Tiles";
 
-/** Ambient Music list with the mood filter chips from the design. */
-export function AmbientBrowser({ initialMood }: { initialMood?: string }) {
-  const [mood, setMood] = useState(initialMood ?? ambientMoods[0].id);
-  const tracks = ambientTracksOfMood(mood).map(ambientToPlayable);
+const categoryTiles = [
+  ...ambientMoods,
+  ...ambientMoods,
+  ambientMoods[0],
+];
 
+/** Categories gallery shown from the Discover section's See All action. */
+export function AmbientBrowser() {
   return (
     <div>
-      <PageHeader title="Ambient Music" />
+      <PageHeader title="Categories" />
 
-      <Container className="pt-4 lg:pt-8">
-        <ChipRow
-          options={ambientMoods.map((m) => ({ id: m.id, label: m.label }))}
-          value={mood}
-          onChange={setMood}
-          className="-mx-5 px-5 lg:mx-0 lg:px-0"
-        />
-
-        <div key={mood} className="mt-4 grid gap-1 md:grid-cols-2 2xl:grid-cols-3">
-          {tracks.map((item, index) => (
-            <MediaRow
-              key={item.id}
-              item={item}
+      <Container className="pt-2 pb-8 lg:pt-8 lg:pb-12">
+        <div className="grid grid-cols-2 gap-2.5 lg:gap-3">
+          {categoryTiles.map((mood, index) => (
+            <MoodTile
+              key={`${mood.id}-${index}`}
+              mood={mood}
               index={index}
-              queue={tracks.map((i) => i.id)}
+              className="h-20 lg:h-32"
             />
           ))}
         </div>

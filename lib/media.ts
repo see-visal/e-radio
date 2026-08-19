@@ -34,6 +34,7 @@ export function episodeToPlayable(episode: Episode): Playable {
     kind: "episode",
     title: episode.title,
     subtitle: `${episode.category} • ${episode.day} ${episode.start} - ${episode.end}`,
+    imageSrc: episode.imageSrc,
     cover: episode.cover,
     pattern: episode.pattern,
     durationSec: episode.durationSec,

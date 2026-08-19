@@ -40,6 +40,7 @@ export default async function AmbientMoodPage({
             gradient={found.cover}
             pattern={found.pattern}
             seed={found.id}
+            imageSrc={found.imageSrc}
             rounded="rounded-3xl"
             className="h-44 w-full lg:h-60"
           />

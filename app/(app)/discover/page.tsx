@@ -12,7 +12,7 @@ import {
   recommendedEpisodeIds,
   trendingEpisodeIds,
 } from "@/data/collections";
-import { ambientMoods, artists } from "@/data/music";
+import { ambientMoods } from "@/data/music";
 import { onAirProgram } from "@/data/programs";
 import { greeting } from "@/lib/utils";
 import { resolveMany } from "@/lib/media";
@@ -26,7 +26,7 @@ import {
   PosterCard,
 } from "@/components/media/MediaCards";
 import { MediaRow } from "@/components/media/MediaRow";
-import { ArtistChip, MoodTile } from "@/components/library/Tiles";
+import { MoodTile } from "@/components/library/Tiles";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const forYou = resolveMany([
@@ -128,6 +128,7 @@ export default function DiscoverPage() {
               item={item}
               index={index}
               queue={trending.map((i) => i.id)}
+              showPlayButton={false}
             />
           ))}
         </div>
@@ -147,6 +148,7 @@ export default function DiscoverPage() {
               item={item}
               index={index}
               queue={newReleases.map((i) => i.id)}
+              showPlayButton={false}
             />
           ))}
         </div>
@@ -165,7 +167,6 @@ export default function DiscoverPage() {
               key={`${item.id}-${index}`}
               item={item}
               index={index}
-              showProfile
             />
           ))}
         </div>
@@ -191,10 +192,10 @@ export default function DiscoverPage() {
         </div>
       </Container>
 
-      {/* ---- Ambient Music ---- */}
-      <Container className="pt-8 lg:pt-12">
+      {/* ---- Categories ---- */}
+      <Container className="pt-8 pb-8 lg:pt-12 lg:pb-12">
         <SectionHeader
-          title={t("ambientMusic")}
+          title="Categories"
           href="/library/ambient"
           action={t("seeAll")}
         />
@@ -210,25 +211,6 @@ export default function DiscoverPage() {
         </div>
       </Container>
 
-      {/* ---- Song ---- */}
-      <Container className="pt-8 pb-8 lg:pt-12 lg:pb-12">
-        <SectionHeader
-          title={t("song")}
-          href="/library/song"
-          action={t("seeAll")}
-        />
-        <div className="mt-3 grid grid-cols-5 gap-x-1 gap-y-4 sm:grid-cols-7 lg:flex lg:gap-5">
-          {artists.map((artist, index) => (
-            <ArtistChip
-              key={artist.id}
-              artist={artist}
-              index={index}
-              className="w-full lg:w-20"
-              avatarClassName="h-12 w-12 text-[12px] lg:h-16 lg:w-16 lg:text-[15px]"
-            />
-          ))}
-        </div>
-      </Container>
     </div>
   );
 }

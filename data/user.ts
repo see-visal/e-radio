@@ -15,7 +15,7 @@ export const seededPlaylists: Playlist[] = [
   {
     id: "mymy",
     name: "myMy",
-    owner: "visalsoeurn9",
+    owner: "Katuch",
     programIds: ["morning-news", "khmer-times-radio"],
     songIds: ["tumhom-sne", "in-between-us", "x2-kz"],
   },

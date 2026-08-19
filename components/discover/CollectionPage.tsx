@@ -79,6 +79,7 @@ export function CollectionPage({
                 item={item}
                 index={index}
                 queue={queue}
+                showPlayButton={false}
               />
             ))}
           </div>

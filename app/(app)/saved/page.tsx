@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Headphones, Music2, Plus, Radio, Trash2 } from "lucide-react";
+import { Mic, Plus, Radio, Trash2, Users } from "lucide-react";
 
 import { resolveMany } from "@/lib/media";
 import { cn, stagger } from "@/lib/utils";
@@ -15,7 +15,7 @@ import { BookmarkArt, EmptyState } from "@/components/ui/Feedback";
 import type { MenuItem } from "@/components/ui/Menu";
 import type { Playable } from "@/types";
 
-type Filter = "all" | "radio" | "ambient" | "song";
+type Filter = "all" | "radio" | "podcast" | "artists";
 
 export default function SavedPage() {
   const {
@@ -36,22 +36,22 @@ export default function SavedPage() {
   const items = useMemo(() => resolveMany(saved), [saved]);
 
   const radio = items.filter((i) => i.kind === "program" || i.kind === "episode");
-  const ambient = items.filter((i) => i.kind === "ambient");
-  const song = items.filter((i) => i.kind === "song");
+  const podcast = items.filter((i) => i.kind === "ambient");
+  const artists = items.filter((i) => i.kind === "song");
 
   const buckets: { id: Filter; label: string; icon: React.ReactNode; items: Playable[] }[] = [
     { id: "radio", label: "Radio", icon: <Radio className="h-4.5 w-4.5" />, items: radio },
-    { id: "ambient", label: t("ambientMusic"), icon: <Headphones className="h-4.5 w-4.5" />, items: ambient },
-    { id: "song", label: t("song"), icon: <Music2 className="h-4.5 w-4.5" />, items: song },
+    { id: "podcast", label: "Podcast", icon: <Mic className="h-4.5 w-4.5" />, items: podcast },
+    { id: "artists", label: "Artists", icon: <Users className="h-4.5 w-4.5" />, items: artists },
   ];
 
   const visible =
     filter === "radio"
       ? radio
-      : filter === "ambient"
-        ? ambient
-        : filter === "song"
-          ? song
+      : filter === "podcast"
+        ? podcast
+        : filter === "artists"
+          ? artists
           : items;
 
   /** The ⋮ menu from the design: playlists first, then remove. */
@@ -122,8 +122,8 @@ export default function SavedPage() {
           options={[
             { id: "all" as const, label: "All" },
             { id: "radio" as const, label: "Radio" },
-            { id: "ambient" as const, label: t("ambientMusic") },
-            { id: "song" as const, label: t("song") },
+            { id: "podcast" as const, label: "Podcast" },
+            { id: "artists" as const, label: "Artists" },
           ]}
           value={filter}
           onChange={setFilter}
@@ -211,7 +211,7 @@ export default function SavedPage() {
             })}
 
             {/* Category summaries */}
-            {buckets.map((bucket, index) => (
+            {buckets.filter((bucket) => bucket.id !== "artists").map((bucket, index) => (
               <button
                 key={bucket.id}
                 type="button"

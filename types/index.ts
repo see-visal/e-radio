@@ -36,6 +36,7 @@ export interface Program {
 export interface Episode {
   id: string;
   title: string;
+  imageSrc?: string;
   category: string;
   /** Short weekday label as shown in the design ("Wed", "Thu"). */
   day: string;
@@ -52,6 +53,7 @@ export interface Artist {
   name: string;
   albums: number;
   followers: number;
+  imageSrc?: string;
   cover: Gradient;
   pattern: ArtPattern;
 }
@@ -70,6 +72,7 @@ export interface Song {
 export interface AmbientMood {
   id: string;
   label: string;
+  imageSrc: string;
   cover: Gradient;
   pattern: ArtPattern;
 }
@@ -96,6 +99,7 @@ export interface Playable {
   kind: MediaKind;
   title: string;
   subtitle: string;
+  imageSrc?: string;
   cover: Gradient;
   pattern: ArtPattern;
   durationSec: number;

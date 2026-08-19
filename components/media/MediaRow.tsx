@@ -23,6 +23,7 @@ export function MediaRow({
   item,
   queue,
   index = 0,
+  showPlayButton = true,
   extraMenu,
   menuOverride,
   badge,
@@ -32,6 +33,7 @@ export function MediaRow({
   item: Playable;
   queue?: string[];
   index?: number;
+  showPlayButton?: boolean;
   extraMenu?: MenuItem[];
   /** Replaces the default menu entirely (downloads, saved). */
   menuOverride?: MenuItem[];
@@ -51,63 +53,69 @@ export function MediaRow({
 
   return (
     <>
-      <Link
-        href={href ?? detailHref(item)}
-        style={{ animationDelay: stagger(index, 40) }}
-        className={cn(
-          "group flex min-w-0 animate-fade-up items-center gap-3 rounded-2xl p-2 transition-colors duration-300",
-          "hover:bg-card",
-          isCurrent && "bg-brand-50",
-          className,
-        )}
-      >
-        <div className="relative shrink-0">
-          <Artwork
+      <div className="flex min-w-0 items-center gap-3">
+        <Link
+          href={href ?? detailHref(item)}
+          style={{ animationDelay: stagger(index, 40) }}
+          className={cn(
+            "group flex min-w-0 flex-1 animate-fade-up items-center gap-3 rounded-2xl p-2 transition-colors duration-300",
+            "hover:bg-card",
+            isCurrent && "bg-brand-50",
+            className,
+          )}
+        >
+          <div className="relative shrink-0">
+            <Artwork
             gradient={item.cover}
             pattern={item.pattern}
             seed={item.id}
+            imageSrc={item.imageSrc}
             rounded="rounded-xl"
-            className="h-12 w-12"
-          />
-          {badge}
-        </div>
+              className="h-12 w-12"
+            />
+            {badge}
+          </div>
 
-        <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1.5 text-[14px] font-semibold text-ink">
-            <span className="truncate">{item.title}</span>
-            {isCurrent && isPlaying && (
-              <Equalizer bars={3} className="h-2.5 shrink-0 text-brand-600" />
-            )}
-          </p>
-          <p className="truncate text-[11.5px] text-ink-faint">{item.subtitle}</p>
-        </div>
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-1.5 text-[14px] font-semibold text-ink">
+              <span className="truncate">{item.title}</span>
+              {isCurrent && isPlaying && (
+                <Equalizer bars={3} className="h-2.5 shrink-0 text-brand-600" />
+              )}
+            </p>
+            <p className="truncate text-[11.5px] text-ink-faint">{item.subtitle}</p>
+          </div>
 
-        <button
-          type="button"
-          onClick={(event) => {
-            event.preventDefault();
-            if (isCurrent) toggle();
-            else play(item.id, queue);
-          }}
-          aria-label={isCurrent && isPlaying ? "Pause" : `Play ${item.title}`}
-          className={cn(
-            "grid h-9 w-9 shrink-0 place-items-center rounded-full transition-all duration-400 ease-spring active:scale-90",
-            isCurrent
-              ? "bg-brand-gradient-r text-white shadow-float"
-              : "text-ink-faint opacity-0 group-hover:opacity-100 hover:bg-surface hover:text-brand-600 max-lg:opacity-100",
+          {showPlayButton && (
+            <button
+              type="button"
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                if (isCurrent) toggle();
+                else play(item.id, queue);
+              }}
+              aria-label={isCurrent && isPlaying ? "Pause" : `Play ${item.title}`}
+              className={cn(
+                "grid h-9 w-9 shrink-0 place-items-center rounded-full transition-all duration-400 ease-spring active:scale-90",
+                isCurrent
+                  ? "bg-brand-gradient-r text-white shadow-float"
+                  : "text-ink-faint opacity-0 group-hover:opacity-100 hover:bg-surface hover:text-brand-600 max-lg:opacity-100",
+              )}
+            >
+              {isCurrent && loading ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              ) : isCurrent && isPlaying ? (
+                <Pause className="h-4 w-4 fill-current" aria-hidden />
+              ) : (
+                <Play className="h-4 w-4 translate-x-px fill-current" aria-hidden />
+              )}
+            </button>
           )}
-        >
-          {isCurrent && loading ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-          ) : isCurrent && isPlaying ? (
-            <Pause className="h-4 w-4 fill-current" aria-hidden />
-          ) : (
-            <Play className="h-4 w-4 translate-x-px fill-current" aria-hidden />
-          )}
-        </button>
+        </Link>
 
         <MoreMenu items={menu} />
-      </Link>
+      </div>
 
       <ShareSheet
         open={shareOpen}

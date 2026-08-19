@@ -5,13 +5,13 @@ import type { AmbientMood, AmbientTrack, Artist, Song } from "@/types";
  * ------------------------------------------------------------------ */
 
 export const artists: Artist[] = [
-  { id: "suly-pheng", name: "Suly Pheng", albums: 5, followers: 16, cover: ["#0f172a", "#334155"], pattern: "rings" },
-  { id: "tep-boprek", name: "Tep Boprek", albums: 6, followers: 21, cover: ["#7f1d1d", "#1c1917"], pattern: "dots" },
-  { id: "g-devith", name: "G-Devith", albums: 4, followers: 12, cover: ["#b91c1c", "#450a0a"], pattern: "beam" },
-  { id: "tep-piseth", name: "Tep Piseth", albums: 1, followers: 8, cover: ["#1e293b", "#0f172a"], pattern: "grid" },
-  { id: "katuch", name: "Katuch", albums: 1, followers: 9, cover: ["#ca8a04", "#78350f"], pattern: "waves" },
-  { id: "neo", name: "NEO", albums: 1, followers: 6, cover: ["#4c1d95", "#1e1b4b"], pattern: "rings" },
-  { id: "nuth", name: "Nuth", albums: 1, followers: 5, cover: ["#111827", "#1f2937"], pattern: "dots" },
+  { id: "suly-pheng", name: "Suly Pheng", albums: 5, followers: 16, imageSrc: "/images/profile.png", cover: ["#0f172a", "#334155"], pattern: "rings" },
+  { id: "tep-boprek", name: "Tep Boprek", albums: 6, followers: 21, imageSrc: "/images/covers/music-mix.png", cover: ["#7f1d1d", "#1c1917"], pattern: "dots" },
+  { id: "g-devith", name: "G-Devith", albums: 4, followers: 12, imageSrc: "/images/covers/talk-hour.png", cover: ["#b91c1c", "#450a0a"], pattern: "beam" },
+  { id: "tep-piseth", name: "Tep Piseth", albums: 1, followers: 8, imageSrc: "/images/thumb-3-modern-journalism.png", cover: ["#1e293b", "#0f172a"], pattern: "grid" },
+  { id: "katuch", name: "Katuch", albums: 1, followers: 9, imageSrc: "/images/thumb-4-study-factors.png", cover: ["#ca8a04", "#78350f"], pattern: "waves" },
+  { id: "neo", name: "NEO", albums: 1, followers: 6, imageSrc: "/images/card-3-yoga.png", cover: ["#4c1d95", "#1e1b4b"], pattern: "rings" },
+  { id: "nuth", name: "Nuth", albums: 1, followers: 5, imageSrc: "/images/card-1-working.png", cover: ["#111827", "#1f2937"], pattern: "dots" },
 ];
 
 export const artistById = new Map(artists.map((a) => [a.id, a]));
@@ -48,11 +48,11 @@ export function songCredit(song: Song) {
  * ------------------------------------------------------------------ */
 
 export const ambientMoods: AmbientMood[] = [
-  { id: "working", label: "Working", cover: ["#1e3a8a", "#0f172a"], pattern: "grid" },
-  { id: "relaxing", label: "Relaxing", cover: ["#84cc16", "#3f6212"], pattern: "waves" },
-  { id: "studying", label: "Studying", cover: ["#f59e0b", "#b45309"], pattern: "dots" },
-  { id: "yoga", label: "Yoga", cover: ["#a78bfa", "#6d28d9"], pattern: "rings" },
-  { id: "sports", label: "Sports", cover: ["#f97316", "#c2410c"], pattern: "beam" },
+  { id: "working", label: "Working", imageSrc: "/images/card-1-working.png", cover: ["#1e3a8a", "#0f172a"], pattern: "grid" },
+  { id: "relaxing", label: "Relaxing", imageSrc: "/images/card-2-relaxing.png", cover: ["#84cc16", "#3f6212"], pattern: "waves" },
+  { id: "studying", label: "Studying", imageSrc: "/images/card-5-studying.png", cover: ["#f59e0b", "#b45309"], pattern: "dots" },
+  { id: "yoga", label: "Yoga", imageSrc: "/images/card-3-yoga.png", cover: ["#a78bfa", "#6d28d9"], pattern: "rings" },
+  { id: "sports", label: "Sports", imageSrc: "/images/card-4-sports.png", cover: ["#f97316", "#c2410c"], pattern: "beam" },
 ];
 
 export const ambientMoodById = new Map(ambientMoods.map((m) => [m.id, m]));

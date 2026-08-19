@@ -20,6 +20,7 @@ export function MoodTile({
   return (
     <Link
       href={`/library/ambient/${mood.id}`}
+      aria-label={mood.label}
       style={{ animationDelay: stagger(index, 50) }}
       className={cn(
         "group relative block animate-fade-up overflow-hidden rounded-2xl",
@@ -31,14 +32,10 @@ export function MoodTile({
         gradient={mood.cover}
         pattern={mood.pattern}
         seed={mood.id}
+        imageSrc={mood.imageSrc}
         rounded="rounded-2xl"
         className="h-full w-full"
       />
-      <span className="absolute inset-0 flex items-center px-4">
-        <span className="text-[17px] font-extrabold tracking-[0.08em] text-white uppercase drop-shadow-sm">
-          {mood.label}
-        </span>
-      </span>
     </Link>
   );
 }
@@ -66,6 +63,7 @@ export function ArtistChip({
     >
       <Avatar
         gradient={artist.cover}
+        imageSrc={artist.imageSrc}
         pattern={artist.pattern}
         seed={artist.id}
         label={artist.name
@@ -99,6 +97,7 @@ export function ArtistRow({
     >
       <Avatar
         gradient={artist.cover}
+        imageSrc={artist.imageSrc}
         pattern={artist.pattern}
         seed={artist.id}
         label={artist.name

@@ -190,12 +190,14 @@ function PatternLayer({
 export function Avatar({
   gradient,
   label,
+  imageSrc,
   className,
   pattern = "dots",
   seed,
 }: {
   gradient: Gradient;
   label?: string;
+  imageSrc?: string;
   className?: string;
   pattern?: ArtPattern;
   seed?: string;
@@ -203,6 +205,7 @@ export function Avatar({
   return (
     <Artwork
       gradient={gradient}
+      imageSrc={imageSrc}
       pattern={pattern}
       seed={seed}
       rounded="rounded-full"
