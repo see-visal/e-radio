@@ -20,6 +20,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Switch } from "@/components/ui/Controls";
 import { SettingIcon } from "@/components/ui/Icon";
 import type { SettingRow } from "@/data/user";
+import profilePhoto from "@/public/images/profile-photo.png";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -47,12 +48,13 @@ export default function ProfilePage() {
               <div className="relative shrink-0">
                 <div className="relative h-16 w-16 animate-pop-in overflow-hidden rounded-full bg-brand-gradient shadow-float ring-2 ring-card">
                   <Image
-                    src="/images/profile.png"
+                    src={profilePhoto}
                     alt={`${user.name} profile picture`}
                     fill
                     sizes="64px"
                     className="object-cover"
-                    priority
+                    preload
+                    placeholder="blur"
                   />
                 </div>
                 <span className="absolute -right-0.5 -bottom-0.5 grid h-6 w-6 place-items-center rounded-full bg-card text-ink-soft ring-1 ring-line">

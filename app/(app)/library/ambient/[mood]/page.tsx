@@ -1,12 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Image from "next/image";
 
-import { ambientMoodById, ambientMoods, ambientTracksOfMood } from "@/data/music";
+import { ambientMoodById, ambientMoods, ambientTrackById, ambientTracks } from "@/data/music";
 import { ambientToPlayable } from "@/lib/media";
+import { AmbientBackButton } from "@/components/library/AmbientBackButton";
 import { Container } from "@/components/layout/Container";
-import { PageHeader } from "@/components/layout/PageHeader";
 import { MediaRow } from "@/components/media/MediaRow";
+
+const RELAXING_TRACK_ORDER = [
+  "soft-focus",
+  "flow-state",
+  "quiet-morning",
+  "sunset-vibes",
+  "tranquil-nights",
+  "waves-of-serenity",
+  "inspire-and-create",
+  "midnight-clouds",
+  "gentle-rainfall",
+  "ethereal-dreams",
+  "dreaming-in-blue",
+  "calm-productivity",
+];
 
 export function generateStaticParams() {
   return ambientMoods.map((mood) => ({ mood: mood.id }));
@@ -27,37 +42,36 @@ export default async function AmbientMoodPage({
   const found = ambientMoodById.get(mood);
   if (!found) notFound();
 
-  const tracks = ambientTracksOfMood(mood).map(ambientToPlayable);
+  const orderedTracks = found.id === "relaxing"
+    ? RELAXING_TRACK_ORDER.map((id) => ambientTrackById.get(id)).filter(
+        (track): track is (typeof ambientTracks)[number] => Boolean(track),
+      )
+    : [
+        ...ambientTracks.filter((track) => track.moods.includes(found.id)),
+        ...ambientTracks.filter((track) => !track.moods.includes(found.id)),
+      ];
+  const tracks = orderedTracks.map(ambientToPlayable);
 
   return (
-    <div>
-      <PageHeader title="Ambient Music" />
+    <div
+      className="min-h-dvh text-white"
+      style={{ backgroundColor: found.detailBackground }}
+    >
+      <div className="relative mx-auto h-[272px] w-full max-w-[900px] overflow-hidden sm:h-[360px]">
+        <AmbientBackButton />
 
-      <Container className="pt-3 lg:pt-8">
-        <nav
-          aria-label="Ambient categories"
-          className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1"
-        >
-          {ambientMoods.map((mood) => {
-            const active = mood.id === found.id;
-            return (
-              <Link
-                key={mood.id}
-                href={`/library/ambient/${mood.id}`}
-                aria-current={active ? "page" : undefined}
-                className={
-                  active
-                    ? "shrink-0 rounded-full bg-brand-500 px-4 py-2 text-[16px] font-medium text-white shadow-[0_6px_16px_rgba(106,108,241,0.22)]"
-                    : "shrink-0 rounded-full bg-card px-4 py-2 text-[16px] font-medium text-ink-soft ring-1 ring-line transition-colors hover:text-ink"
-                }
-              >
-                {mood.label}
-              </Link>
-            );
-          })}
-        </nav>
+        <Image
+          src={found.imageSrc}
+          alt={`${found.label} ambient music`}
+          width={705}
+          height={339}
+          priority
+          className="absolute top-[62px] left-0 h-auto w-full sm:top-[74px]"
+        />
+      </div>
 
-        <div className="mt-5 grid gap-3">
+      <Container className="pb-10 lg:pb-14">
+        <div className="-mx-2 grid gap-2 md:mx-0 md:grid-cols-2 2xl:grid-cols-3">
           {tracks.map((item, index) => (
             <MediaRow
               key={item.id}
@@ -65,11 +79,11 @@ export default async function AmbientMoodPage({
               index={index}
               queue={tracks.map((i) => i.id)}
               showPlayButton={false}
-              className="!rounded-none !p-0"
-              artworkClassName="!h-20 !w-20 !rounded-2xl"
-              titleClassName="!text-[20px] !font-medium !tracking-tight"
-              subtitleClassName="!text-[17px] !text-ink-soft"
-              menuButtonClassName="!h-10 !w-10 !text-ink"
+              className="!gap-2 !rounded-xl !p-0 hover:!bg-white/10"
+              artworkClassName="!h-14 !w-14 !rounded-xl"
+              titleClassName="!text-[16px] !font-semibold !text-white"
+              subtitleClassName="!mt-0.5 !text-[14px] !text-white/55"
+              menuButtonClassName="!h-10 !w-8 !text-white hover:!bg-white/10"
             />
           ))}
         </div>

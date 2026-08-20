@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Bell, Search, Settings } from "lucide-react";
 
@@ -13,11 +12,12 @@ import { Artwork } from "@/components/ui/Artwork";
 import { Equalizer } from "@/components/ui/Equalizer";
 import { NavIcon } from "@/components/ui/Icon";
 import { LogoMark } from "@/components/ui/Logo";
+import { ProfilePopover } from "@/components/layout/ProfilePopover";
 
 /** Desktop-only left rail. Below `lg` the TabBar takes over. */
 export function Sidebar() {
   const pathname = usePathname();
-  const { user, t } = useApp();
+  const { t } = useApp();
   const { recents, current, isPlaying } = usePlayer();
 
   const secondary = [
@@ -136,28 +136,7 @@ export function Sidebar() {
         </div>
       </div>
 
-      <Link
-        href="/profile"
-        className="m-4 flex items-center gap-3 rounded-2xl bg-surface p-3 transition-colors hover:bg-brand-50"
-      >
-        <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-brand-gradient">
-          <Image
-            src="/images/profile.png"
-            alt={`${user.name} profile picture`}
-            fill
-            sizes="40px"
-            className="object-cover"
-          />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-[13px] font-semibold text-ink">
-            {user.name}
-          </span>
-          <span className="block text-[11px] text-ink-faint">
-            {user.likes} {t("likes")} · {user.following} {t("following")}
-          </span>
-        </span>
-      </Link>
+      <ProfilePopover variant="card" className="m-4" />
     </aside>
   );
 }

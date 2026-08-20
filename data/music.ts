@@ -48,11 +48,11 @@ export function songCredit(song: Song) {
  * ------------------------------------------------------------------ */
 
 export const ambientMoods: AmbientMood[] = [
-  { id: "working", label: "Working", imageSrc: "/images/card-1-working.png", cover: ["#1e3a8a", "#0f172a"], pattern: "grid" },
-  { id: "relaxing", label: "Relaxing", imageSrc: "/images/card-2-relaxing.png", cover: ["#84cc16", "#3f6212"], pattern: "waves" },
-  { id: "studying", label: "Studying", imageSrc: "/images/card-5-studying.png", cover: ["#f59e0b", "#b45309"], pattern: "dots" },
-  { id: "yoga", label: "Yoga", imageSrc: "/images/card-3-yoga.png", cover: ["#a78bfa", "#6d28d9"], pattern: "rings" },
-  { id: "sports", label: "Sports", imageSrc: "/images/card-4-sports.png", cover: ["#f97316", "#c2410c"], pattern: "beam" },
+  { id: "working", label: "Working", imageSrc: "/images/card-1-working.png", detailBackground: "#2a3446", cover: ["#1e3a8a", "#0f172a"], pattern: "grid" },
+  { id: "relaxing", label: "Relaxing", imageSrc: "/images/card-2-relaxing.png", detailBackground: "#9da487", cover: ["#84cc16", "#3f6212"], pattern: "waves" },
+  { id: "studying", label: "Studying", imageSrc: "/images/card-5-studying.png", detailBackground: "#cba04f", cover: ["#f59e0b", "#b45309"], pattern: "dots" },
+  { id: "yoga", label: "Yoga", imageSrc: "/images/card-3-yoga.png", detailBackground: "#b1abea", cover: ["#a78bfa", "#6d28d9"], pattern: "rings" },
+  { id: "sports", label: "Sports", imageSrc: "/images/card-4-sports.png", detailBackground: "#e26442", cover: ["#f97316", "#c2410c"], pattern: "beam" },
 ];
 
 export const ambientMoodById = new Map(ambientMoods.map((m) => [m.id, m]));

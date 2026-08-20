@@ -73,6 +73,8 @@ export interface AmbientMood {
   id: string;
   label: string;
   imageSrc: string;
+  /** Solid colour used to continue the mood artwork into its detail page. */
+  detailBackground: string;
   cover: Gradient;
   pattern: ArtPattern;
 }
