@@ -58,18 +58,18 @@ export const ambientMoods: AmbientMood[] = [
 export const ambientMoodById = new Map(ambientMoods.map((m) => [m.id, m]));
 
 export const ambientTracks: AmbientTrack[] = [
-  { id: "waves-of-serenity", title: "Waves of Serenity", by: "Nature Sounds", moods: ["working", "relaxing", "yoga"], cover: ["#0ea5e9", "#0c4a6e"], pattern: "waves", durationSec: 372 },
-  { id: "inspire-and-create", title: "Inspire and Create", by: "Lofi Beats", moods: ["working", "studying"], cover: ["#f59e0b", "#7c2d12"], pattern: "beam", durationSec: 298 },
-  { id: "gentle-rainfall", title: "Gentle Rainfall", by: "Meditation Music", moods: ["relaxing", "yoga"], cover: ["#166534", "#052e16"], pattern: "dots", durationSec: 421 },
-  { id: "ethereal-dreams", title: "Ethereal Dreams", by: "Study Music Project", moods: ["studying", "relaxing"], cover: ["#c084fc", "#4c1d95"], pattern: "rings", durationSec: 356 },
-  { id: "midnight-clouds", title: "Midnight Clouds", by: "Lofi Fruits Music", moods: ["working", "studying"], cover: ["#1e293b", "#312e81"], pattern: "waves", durationSec: 312 },
-  { id: "dreaming-in-blue", title: "Dreaming in Blue", by: "AShamaluevMusic", moods: ["relaxing", "yoga"], cover: ["#2563eb", "#1e3a8a"], pattern: "grid", durationSec: 289 },
-  { id: "calm-productivity", title: "Calm Productivity", by: "Ambient Lab", moods: ["working"], cover: ["#0d9488", "#134e4a"], pattern: "beam", durationSec: 401 },
-  { id: "soft-focus", title: "Soft Focus", by: "Lofi", moods: ["working", "studying"], cover: ["#b45309", "#451a03"], pattern: "dots", durationSec: 333 },
-  { id: "flow-state", title: "Flow State", by: "Lofi Fruits Music", moods: ["working", "sports"], cover: ["#334155", "#0f172a"], pattern: "grid", durationSec: 366 },
-  { id: "quiet-morning", title: "Quiet Morning Workspace", by: "Chillwave FM", moods: ["working", "relaxing"], cover: ["#a16207", "#422006"], pattern: "rings", durationSec: 344 },
-  { id: "sunset-vibes", title: "Sunset Vibes", by: "Chillhop Music", moods: ["relaxing", "sports"], cover: ["#f97316", "#7c2d12"], pattern: "waves", durationSec: 287 },
-  { id: "tranquil-nights", title: "Tranquil Nights", by: "Soulful Music", moods: ["relaxing", "yoga"], cover: ["#1e1b4b", "#4c1d95"], pattern: "dots", durationSec: 398 },
+  { id: "waves-of-serenity", title: "Waves of Serenity", by: "Nature Sounds", imageSrc: "/images/thumb-1-tech-trends-2023.png", moods: ["working", "relaxing", "yoga"], cover: ["#0ea5e9", "#0c4a6e"], pattern: "waves", durationSec: 372 },
+  { id: "inspire-and-create", title: "Inspire and Create", by: "Lofi Beats", imageSrc: "/images/covers/music-mix.png", moods: ["working", "studying"], cover: ["#f59e0b", "#7c2d12"], pattern: "beam", durationSec: 298 },
+  { id: "gentle-rainfall", title: "Gentle Rainfall", by: "Meditation Music", imageSrc: "/images/card-2-relaxing.png", moods: ["relaxing", "yoga"], cover: ["#166534", "#052e16"], pattern: "dots", durationSec: 421 },
+  { id: "ethereal-dreams", title: "Ethereal Dreams", by: "Study Music Project", imageSrc: "/images/covers/ambient.png", moods: ["studying", "relaxing"], cover: ["#c084fc", "#4c1d95"], pattern: "rings", durationSec: 356 },
+  { id: "midnight-clouds", title: "Midnight Clouds", by: "Lofi Fruits Music", imageSrc: "/images/thumb-5-philosophy.png", moods: ["working", "studying"], cover: ["#1e293b", "#312e81"], pattern: "waves", durationSec: 312 },
+  { id: "dreaming-in-blue", title: "Dreaming in Blue", by: "AShamaluevMusic", imageSrc: "/images/card-3-yoga.png", moods: ["relaxing", "yoga"], cover: ["#2563eb", "#1e3a8a"], pattern: "grid", durationSec: 289 },
+  { id: "calm-productivity", title: "Calm Productivity", by: "Ambient Lab", imageSrc: "/images/card-1-working.png", moods: ["working"], cover: ["#0d9488", "#134e4a"], pattern: "beam", durationSec: 401 },
+  { id: "soft-focus", title: "Soft Focus", by: "Lofi", imageSrc: "/images/thumb-2-alcohol-brain.png", moods: ["working", "studying"], cover: ["#b45309", "#451a03"], pattern: "dots", durationSec: 333 },
+  { id: "flow-state", title: "Flow State", by: "Lofi Fruits Music", imageSrc: "/images/thumb-3-modern-journalism.png", moods: ["working", "sports"], cover: ["#334155", "#0f172a"], pattern: "grid", durationSec: 366 },
+  { id: "quiet-morning", title: "Quiet Morning Workspace", by: "Chillwave FM", imageSrc: "/images/thumb-4-study-factors.png", moods: ["working", "relaxing"], cover: ["#a16207", "#422006"], pattern: "rings", durationSec: 344 },
+  { id: "sunset-vibes", title: "Sunset Vibes", by: "Chillhop Music", imageSrc: "/images/covers/morning-news.png", moods: ["relaxing", "sports"], cover: ["#f97316", "#7c2d12"], pattern: "waves", durationSec: 287 },
+  { id: "tranquil-nights", title: "Tranquil Nights", by: "Soulful Music", imageSrc: "/images/covers/talk-hour.png", moods: ["relaxing", "yoga"], cover: ["#1e1b4b", "#4c1d95"], pattern: "dots", durationSec: 398 },
 ];
 
 export const ambientTrackById = new Map(ambientTracks.map((t) => [t.id, t]));

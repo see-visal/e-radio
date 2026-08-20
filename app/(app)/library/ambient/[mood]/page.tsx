@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 
 import { ambientMoodById, ambientMoods, ambientTracksOfMood } from "@/data/music";
 import { ambientToPlayable } from "@/lib/media";
 import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { MediaRow } from "@/components/media/MediaRow";
-import { Artwork } from "@/components/ui/Artwork";
 
 export function generateStaticParams() {
   return ambientMoods.map((mood) => ({ mood: mood.id }));
@@ -31,22 +31,33 @@ export default async function AmbientMoodPage({
 
   return (
     <div>
-      <PageHeader title={found.label} />
+      <PageHeader title="Ambient Music" />
 
-      <Container className="pt-4 lg:pt-8">
-        {/* Real category artwork includes its own label and metadata. */}
-        <div className="relative animate-fade-up">
-          <Artwork
-            gradient={found.cover}
-            pattern={found.pattern}
-            seed={found.id}
-            imageSrc={found.imageSrc}
-            rounded="rounded-3xl"
-            className="aspect-[2.08] w-full"
-          />
-        </div>
+      <Container className="pt-3 lg:pt-8">
+        <nav
+          aria-label="Ambient categories"
+          className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1"
+        >
+          {ambientMoods.map((mood) => {
+            const active = mood.id === found.id;
+            return (
+              <Link
+                key={mood.id}
+                href={`/library/ambient/${mood.id}`}
+                aria-current={active ? "page" : undefined}
+                className={
+                  active
+                    ? "shrink-0 rounded-full bg-brand-500 px-4 py-2 text-[16px] font-medium text-white shadow-[0_6px_16px_rgba(106,108,241,0.22)]"
+                    : "shrink-0 rounded-full bg-card px-4 py-2 text-[16px] font-medium text-ink-soft ring-1 ring-line transition-colors hover:text-ink"
+                }
+              >
+                {mood.label}
+              </Link>
+            );
+          })}
+        </nav>
 
-        <div className="mt-5 grid gap-1 md:grid-cols-2 2xl:grid-cols-3">
+        <div className="mt-5 grid gap-3">
           {tracks.map((item, index) => (
             <MediaRow
               key={item.id}
@@ -54,6 +65,11 @@ export default async function AmbientMoodPage({
               index={index}
               queue={tracks.map((i) => i.id)}
               showPlayButton={false}
+              className="!rounded-none !p-0"
+              artworkClassName="!h-20 !w-20 !rounded-2xl"
+              titleClassName="!text-[20px] !font-medium !tracking-tight"
+              subtitleClassName="!text-[17px] !text-ink-soft"
+              menuButtonClassName="!h-10 !w-10 !text-ink"
             />
           ))}
         </div>

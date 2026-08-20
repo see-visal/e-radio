@@ -54,6 +54,7 @@ export function MiniPlayer() {
               gradient={current.cover}
               pattern={current.pattern}
               seed={current.id}
+              imageSrc={current.imageSrc}
               rounded="rounded-xl"
               className="h-11 w-11 ring-1 ring-white/25"
             />

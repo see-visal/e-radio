@@ -1,7 +1,8 @@
 import { ambientTrackById } from "@/data/music";
-import { artistById, songById, songCredit } from "@/data/music";
+import { songById, songCredit } from "@/data/music";
 import { episodeById } from "@/data/episodes";
 import { programById } from "@/data/programs";
+import { artworkForSeed } from "@/lib/artwork";
 import type {
   AmbientTrack,
   Episode,
@@ -19,6 +20,7 @@ export function programToPlayable(program: Program): Playable {
     id: program.id,
     kind: "program",
     title: program.title,
+    imageSrc: artworkForSeed(program.id),
     subtitle: `${program.category} • ${program.start} - ${program.end}`,
     cover: program.cover,
     pattern: program.pattern,
@@ -34,7 +36,7 @@ export function episodeToPlayable(episode: Episode): Playable {
     kind: "episode",
     title: episode.title,
     subtitle: `${episode.category} • ${episode.day} ${episode.start} - ${episode.end}`,
-    imageSrc: episode.imageSrc,
+    imageSrc: episode.imageSrc ?? artworkForSeed(episode.programId),
     cover: episode.cover,
     pattern: episode.pattern,
     durationSec: episode.durationSec,
@@ -48,6 +50,7 @@ export function songToPlayable(song: Song): Playable {
     id: song.id,
     kind: "song",
     title: song.title,
+    imageSrc: artworkForSeed(song.id),
     subtitle: `by ${songCredit(song)}`,
     cover: song.cover,
     pattern: song.pattern,
@@ -62,6 +65,7 @@ export function ambientToPlayable(track: AmbientTrack): Playable {
     id: track.id,
     kind: "ambient",
     title: track.title,
+    imageSrc: track.imageSrc ?? artworkForSeed(track.id),
     subtitle: `by ${track.by}`,
     cover: track.cover,
     pattern: track.pattern,
@@ -108,9 +112,4 @@ export function detailHref(item: Playable): string {
 /** Full-screen player route. */
 export function playerHref(id: string): string {
   return `/play/${id}`;
-}
-
-export function artistOfSong(songId: string) {
-  const song = songById.get(songId);
-  return song ? artistById.get(song.artistId) : undefined;
 }

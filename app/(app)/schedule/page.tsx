@@ -10,6 +10,7 @@ import {
   formatLongDate,
   parseISODate,
   stagger,
+  toISODate,
   weekOf,
 } from "@/lib/utils";
 import { useApp } from "@/components/providers/AppProvider";
@@ -59,6 +60,15 @@ export default function SchedulePage() {
     setCursor({ year, month });
   };
 
+  const changeMonth = (next: { year: number; month: number }) => {
+    const { day } = parseISODate(selected);
+    const daysInMonth = new Date(
+      Date.UTC(next.year, next.month + 1, 0),
+    ).getUTCDate();
+    setCursor(next);
+    setSelected(toISODate(next.year, next.month, Math.min(day, daysInMonth)));
+  };
+
   const eventMenu = (event: ScheduleEvent) => [
     {
       id: "remind",
@@ -83,7 +93,7 @@ export default function SchedulePage() {
   return (
     <div>
       <Container className="pt-6 lg:pt-8">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="animate-fade-down text-[26px] font-bold tracking-tight text-ink lg:hidden">
             {t("schedule")}
           </h1>
@@ -95,7 +105,7 @@ export default function SchedulePage() {
             ]}
             value={view}
             onChange={setView}
-            className="ml-auto w-56 shrink-0"
+            className="w-full shrink-0 sm:ml-auto sm:w-56"
           />
         </div>
       </Container>
@@ -188,45 +198,43 @@ export default function SchedulePage() {
         </>
       ) : (
         /* ---- Calendar ---- */
-        <Container className="pt-4">
-          <div className="grid gap-6 lg:grid-cols-2 lg:items-start lg:gap-10">
-            <div className="rounded-3xl bg-card p-5 ring-1 ring-line">
+        <Container className="pt-4 lg:pt-8">
+          <div className="mx-auto max-w-3xl">
               <MonthCalendar
                 cursor={cursor}
-                onCursorChange={setCursor}
+                onCursorChange={changeMonth}
                 selected={selected}
                 onSelect={setSelected}
                 today={SCHEDULE_TODAY}
                 onToday={goToday}
               />
-            </div>
 
-            <div className="animate-fade-up rounded-3xl bg-card p-5 ring-1 ring-line">
-              <p className="text-[14px] font-semibold text-ink">
+            <div className="mt-8 rounded-t-[2.75rem] bg-card px-5 pt-8 pb-10 ring-1 ring-line sm:px-8">
+              <p className="text-[19px] font-bold text-ink">
                 {formatDayHeading(selected)}
               </p>
 
               {todays.length === 0 ? (
-                <p className="mt-4 text-[13.5px] text-ink-faint">
+                <p className="mt-5 text-[15px] text-ink-faint">
                   No events on this day.
                 </p>
               ) : (
-                <ul className="mt-4 divide-y divide-line/70">
+                <ul className="mt-5 divide-y divide-line/70">
                   {todays.map((event, index) => (
                     <li
                       key={event.id}
-                      className="flex animate-fade-up gap-3 py-3.5 first:pt-0 last:pb-0"
+                      className="flex animate-fade-up gap-4 py-5 first:pt-0 last:pb-0"
                       style={{ animationDelay: stagger(index) }}
                     >
-                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-600" />
+                      <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#5a83ef]" />
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[14.5px] font-semibold text-ink">
+                        <span className="block text-[18px] font-semibold text-ink">
                           {event.title}
                         </span>
-                        <span className="block truncate text-[12.5px] text-ink-faint">
+                        <span className="mt-1 block truncate text-[16px] text-ink-faint">
                           {event.venue ?? event.category}
                         </span>
-                        <span className="mt-0.5 block text-[12.5px] text-ink-soft">
+                        <span className="mt-1.5 block text-[16px] text-ink-soft">
                           {event.start} - {event.end}
                         </span>
                       </span>

@@ -37,6 +37,7 @@ export default async function ProgramPage({ params }: PageProps<"/program/[id]">
       cover={program.cover}
       pattern={program.pattern}
       description={program.description}
+      showPlayButton={false}
       sections={[
         { id: "latest", title: "Latest Updated", items: own.slice(0, 4) },
         { id: "recommended", title: "Recommended for you", items: others.slice(0, 4) },

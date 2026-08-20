@@ -81,6 +81,7 @@ export interface AmbientTrack {
   id: string;
   title: string;
   by: string;
+  imageSrc?: string;
   moods: string[];
   cover: Gradient;
   pattern: ArtPattern;

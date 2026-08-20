@@ -9,5 +9,12 @@ export const metadata: Metadata = { title: "Daily Choice" };
 const items = resolveMany([...dailyChoiceProgramIds, ...dailyChoiceEpisodeIds]);
 
 export default function Page() {
-  return <CollectionPage title="Daily Choice" items={items} layout="poster" />;
+  return (
+    <CollectionPage
+      title="Daily Choice"
+      items={items}
+      layout="poster"
+      showPlayButton={false}
+    />
+  );
 }

@@ -30,6 +30,7 @@ export function EntityPage({
   pattern,
   sections,
   description,
+  showPlayButton = true,
 }: {
   id: string;
   name: string;
@@ -39,6 +40,7 @@ export function EntityPage({
   pattern: ArtPattern;
   sections: EntitySection[];
   description?: string;
+  showPlayButton?: boolean;
 }) {
   const { t, isFollowing, toggleFollow, showToast } = useApp();
   const { play } = usePlayer();
@@ -138,6 +140,7 @@ export function EntityPage({
                     item={item}
                     index={index}
                     queue={section.items.map((i) => i.id)}
+                    showPlayButton={showPlayButton}
                   />
                 ))}
               </div>

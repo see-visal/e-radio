@@ -422,16 +422,6 @@ export const episodes: Episode[] = [
 
 export const episodeById = new Map(episodes.map((e) => [e.id, e]));
 
-export function getEpisode(id: string) {
-  return episodeById.get(id);
-}
-
-export function pickEpisodes(ids: readonly string[]) {
-  return ids
-    .map((id) => episodeById.get(id))
-    .filter((e): e is (typeof episodes)[number] => Boolean(e));
-}
-
 export function episodesOfProgram(programId: string) {
   return episodes.filter((e) => e.programId === programId);
 }

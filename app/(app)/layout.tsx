@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
 import { Sidebar } from "@/components/layout/Sidebar";
 import { TabBar } from "@/components/layout/TabBar";
@@ -16,23 +19,36 @@ import { ToastHost } from "@/components/ui/Feedback";
  *   tab bar, matching the handset design.
  */
 export default function AppLayout({ children }: { children: ReactNode }) {
-  return (
-    <div className="min-h-dvh bg-surface">
-      <Sidebar />
+  const pathname = usePathname();
+  const isFullPlayer = pathname.startsWith("/play/");
 
-      <div className="lg:pl-66">
-        <TopBar />
+  return (
+    <div className="min-h-dvh w-full bg-surface">
+      {!isFullPlayer && <Sidebar />}
+
+      <div className={isFullPlayer ? "" : "lg:pl-66"}>
+        {!isFullPlayer && <TopBar />}
         {/* Bottom padding clears the mobile dock / desktop player bar */}
-        <main className="pb-40 lg:pb-32">{children}</main>
+        <main
+          className={
+            isFullPlayer
+              ? "m-0 w-screen max-w-none p-0"
+              : "pb-40 lg:pb-32"
+          }
+        >
+          {children}
+        </main>
       </div>
 
-      <PlayerBar />
+      {!isFullPlayer && <PlayerBar />}
 
       {/* Mobile dock */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 lg:hidden">
-        <MiniPlayer />
-        <TabBar />
-      </div>
+      {!isFullPlayer && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 lg:hidden">
+          <MiniPlayer />
+          <TabBar />
+        </div>
+      )}
 
       <ToastHost />
     </div>

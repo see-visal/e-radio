@@ -54,5 +54,7 @@ export function artworkForSeed(seed: string): string {
   if (seed === "morning-news" || seed === "khmer-times-radio") {
     return coverAssets[0];
   }
+  if (seed === "talk-hour") return coverAssets[2];
+  if (seed === "music-mix") return coverAssets[1];
   return coverAssets[hashOf(seed) % coverAssets.length];
 }

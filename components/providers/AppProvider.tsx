@@ -94,6 +94,7 @@ interface AppContextValue {
   dismissNotification: (id: string) => void;
   mutedSources: string[];
   muteSource: (source: string) => void;
+  unmuteSource: (source: string) => void;
 
   /* search */
   searchHistory: string[];
@@ -314,6 +315,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       mutedSources,
       muteSource: (source: string) =>
         setMutedSources((prev) => (prev.includes(source) ? prev : [...prev, source])),
+      unmuteSource: (source: string) =>
+        setMutedSources((prev) => prev.filter((item) => item !== source)),
 
       searchHistory,
       addSearch: (term: string) => {

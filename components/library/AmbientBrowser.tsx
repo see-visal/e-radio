@@ -15,7 +15,7 @@ const categoryTiles = [
 export function AmbientBrowser() {
   return (
     <div>
-      <PageHeader title="Categories" />
+      <PageHeader title="Ambient Music" />
 
       <Container className="pt-2 pb-8 lg:pt-8 lg:pb-12">
         <div className="grid grid-cols-2 gap-2.5 lg:gap-3">

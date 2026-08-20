@@ -120,7 +120,7 @@ export function monthMatrix(year: number, month: number) {
     cells.push({ day, iso: toISODate(year, month, day), outside: false });
   }
   let next = 1;
-  while (cells.length % 7 !== 0 || cells.length < 42) {
+  while (cells.length % 7 !== 0) {
     const m = month === 11 ? 0 : month + 1;
     const y = month === 11 ? year + 1 : year;
     cells.push({ day: next, iso: toISODate(y, m, next), outside: true });

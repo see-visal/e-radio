@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { Bell, Mic } from "lucide-react";
 
 import {
@@ -12,7 +11,7 @@ import {
   recommendedEpisodeIds,
   trendingEpisodeIds,
 } from "@/data/collections";
-import { ambientMoods } from "@/data/music";
+import { ambientMoods, artists } from "@/data/music";
 import { onAirProgram } from "@/data/programs";
 import { greeting } from "@/lib/utils";
 import { resolveMany } from "@/lib/media";
@@ -20,13 +19,14 @@ import { useMounted } from "@/hooks/useMounted";
 import { useApp } from "@/components/providers/AppProvider";
 import { OnAirCard } from "@/components/discover/OnAirCard";
 import { Container } from "@/components/layout/Container";
+import { ProfilePopover } from "@/components/layout/ProfilePopover";
 import {
   CompactCard,
   MediaTile,
   PosterCard,
 } from "@/components/media/MediaCards";
 import { MediaRow } from "@/components/media/MediaRow";
-import { MoodTile } from "@/components/library/Tiles";
+import { ArtistChip, MoodTile } from "@/components/library/Tiles";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const forYou = resolveMany([
@@ -54,18 +54,7 @@ export default function DiscoverPage() {
     <div>
       {/* ---- Greeting (phone only; the web top bar covers this) ---- */}
       <Container className="flex items-center gap-3 pt-6 lg:hidden">
-        <Link
-          href="/profile"
-          className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-brand-gradient shadow-float"
-        >
-          <Image
-            src="/images/profile.png"
-            alt={`${user.name} profile picture`}
-            fill
-            sizes="44px"
-            className="object-cover"
-          />
-        </Link>
+        <ProfilePopover className="shrink-0 [&>button]:h-11 [&>button]:w-11" />
         <div className="min-w-0 flex-1">
           <p className="text-[12px] text-ink-faint">{hello}</p>
           <p className="truncate text-[17px] font-bold text-ink">
@@ -93,7 +82,7 @@ export default function DiscoverPage() {
         <OnAirCard
           program={onAirProgram}
           queue={[onAirProgram.id, ...trending.map((i) => i.id)]}
-          className="aspect-[1.75]"
+          className="aspect-[1.45] lg:aspect-[1.75]"
         />
       </Container>
 
@@ -194,10 +183,10 @@ export default function DiscoverPage() {
         </div>
       </Container>
 
-      {/* ---- Categories ---- */}
+      {/* ---- Ambient Music ---- */}
       <Container className="pt-8 pb-8 lg:pt-12 lg:pb-12">
         <SectionHeader
-          title="Categories"
+          title="Ambient Music"
           href="/library/ambient"
           action={t("seeAll")}
         />
@@ -208,6 +197,27 @@ export default function DiscoverPage() {
               mood={mood}
               index={index}
               className="aspect-[2.08]"
+            />
+          ))}
+        </div>
+      </Container>
+
+      {/* ---- Song ---- */}
+      <Container className="pt-8 pb-8 lg:pt-12 lg:pb-12">
+        <SectionHeader
+          title="Song"
+          href="/library/song"
+          action={t("seeAll")}
+        />
+        <div className="mt-3 grid grid-cols-4 gap-x-2.5 gap-y-3 sm:grid-cols-5 sm:gap-x-4 sm:gap-y-4">
+          {artists.map((artist, index) => (
+            <ArtistChip
+              key={artist.id}
+              artist={artist}
+              index={index}
+              className="w-auto min-w-0"
+              avatarClassName="h-20 w-20 sm:h-24 sm:w-24"
+              labelClassName="text-[13px] leading-tight sm:text-[15px]"
             />
           ))}
         </div>

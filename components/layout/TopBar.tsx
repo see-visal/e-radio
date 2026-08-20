@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { Bell, ChevronLeft, ChevronRight, Search } from "lucide-react";
 
 import { navItems, type TranslationKey } from "@/config/app";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/components/providers/AppProvider";
+import { ProfilePopover } from "@/components/layout/ProfilePopover";
 
 /** Titles for routes that are not one of the four tabs. */
 const routeTitles: { prefix: string; key?: TranslationKey; fallback?: string }[] = [
@@ -28,7 +28,7 @@ const routeTitles: { prefix: string; key?: TranslationKey; fallback?: string }[]
 export function TopBar() {
   const router = useRouter();
   const pathname = usePathname();
-  const { user, t } = useApp();
+  const { t } = useApp();
 
   const tab = navItems.find((item) => pathname.startsWith(item.href));
   const match = [...routeTitles]
@@ -73,19 +73,7 @@ export function TopBar() {
         <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-red-500 animate-blink" />
       </Link>
 
-      <Link
-        href="/profile"
-        aria-label={t("profile")}
-        className="relative h-10 w-10 overflow-hidden rounded-full bg-brand-gradient shadow-float transition-transform duration-300 hover:scale-105"
-      >
-        <Image
-          src="/images/profile.png"
-          alt={`${user.name} profile picture`}
-          fill
-          sizes="40px"
-          className="object-cover"
-        />
-      </Link>
+      <ProfilePopover />
     </header>
   );
 }

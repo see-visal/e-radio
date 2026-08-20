@@ -31,25 +31,25 @@ export function MonthCalendar({
 
   return (
     <div className="animate-fade-up">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => setStripOpen((v) => !v)}
           aria-expanded={stripOpen}
-          className="flex items-center gap-1.5 text-[20px] font-bold text-ink transition-colors hover:text-brand-600"
+          className="flex min-w-0 items-center gap-2 rounded-xl px-1 py-1 text-[24px] font-bold text-ink transition-colors hover:text-brand-600"
         >
           {monthName(cursor.month)}
           {stripOpen ? (
-            <ChevronUp className="h-4 w-4" aria-hidden />
+            <ChevronUp className="h-5 w-5 shrink-0" aria-hidden />
           ) : (
-            <ChevronDown className="h-4 w-4" aria-hidden />
+            <ChevronDown className="h-5 w-5 shrink-0" aria-hidden />
           )}
         </button>
 
         <button
           type="button"
           onClick={onToday}
-          className="rounded-lg bg-brand-600 px-3 py-1.5 text-[12.5px] font-semibold text-white transition-transform duration-300 active:scale-95"
+          className="rounded-xl bg-[#4f7ff0] px-3.5 py-2 text-[17px] font-medium text-white shadow-sm transition-transform duration-300 active:scale-95"
         >
           Today
         </button>
@@ -79,9 +79,9 @@ export function MonthCalendar({
         </div>
       )}
 
-      <div className="mt-4 grid grid-cols-7 gap-y-1 text-center">
+      <div className="mt-8 grid grid-cols-7 gap-y-4 text-center">
         {shortWeekdays.map((day) => (
-          <span key={day} className="text-[12px] font-semibold text-ink-faint">
+          <span key={day} className="text-[17px] font-medium text-ink">
             {day}
           </span>
         ))}
@@ -96,16 +96,16 @@ export function MonthCalendar({
               onClick={() => onSelect(cell.iso)}
               aria-pressed={isSelected}
               className={cn(
-                "relative mx-auto mt-1 grid h-9 w-9 place-items-center rounded-xl text-[13.5px] transition-all duration-300 ease-spring",
+                "relative mx-auto grid h-12 w-12 place-items-center rounded-2xl text-[18px] transition-all duration-300 ease-spring",
                 cell.outside && "text-ink-faint/50",
                 !cell.outside && !isSelected && !isToday && "text-ink hover:bg-surface",
-                isToday && !isSelected && "bg-line text-ink",
+                isToday && !isSelected && "bg-[#e7e9ee] text-ink",
                 isSelected && "bg-brand-600 font-semibold text-white shadow-float",
               )}
             >
               {cell.day}
               {marked.has(cell.iso) && !isSelected && (
-                <span className="absolute bottom-1 h-1 w-1 rounded-full bg-brand-600" />
+                <span className="absolute bottom-1.5 h-1 w-1 rounded-full bg-brand-600" />
               )}
             </button>
           );

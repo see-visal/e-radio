@@ -20,10 +20,12 @@ export function CollectionPage({
   title,
   items,
   layout,
+  showPlayButton = true,
 }: {
   title: string;
   items: Playable[];
   layout: CollectionLayout;
+  showPlayButton?: boolean;
 }) {
   const queue = items.map((item) => item.id);
 
@@ -41,6 +43,7 @@ export function CollectionPage({
                 index={index}
                 queue={queue}
                 className="h-44 lg:h-56"
+                showPlayButton={showPlayButton}
               />
             ))}
           </div>

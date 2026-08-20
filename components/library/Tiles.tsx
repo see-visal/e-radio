@@ -46,11 +46,13 @@ export function ArtistChip({
   index = 0,
   className,
   avatarClassName,
+  labelClassName,
 }: {
   artist: Artist;
   index?: number;
   className?: string;
   avatarClassName?: string;
+  labelClassName?: string;
 }) {
   return (
     <Link
@@ -72,7 +74,12 @@ export function ArtistChip({
           .join("")}
         className={cn("h-16 w-16 text-[15px]", avatarClassName)}
       />
-      <span className="line-clamp-2 text-center text-[12px] font-medium text-ink">
+      <span
+        className={cn(
+          "line-clamp-2 text-center text-[12px] font-medium text-ink",
+          labelClassName,
+        )}
+      >
         {artist.name}
       </span>
     </Link>

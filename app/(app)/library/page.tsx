@@ -61,6 +61,7 @@ export default function LibraryPage() {
               item={item}
               index={index}
               queue={dailyChoice.map((i) => i.id)}
+              showPlayButton={false}
               className="h-32 w-40 shrink-0 snap-start lg:h-40 lg:w-52"
             />
           ))}
@@ -81,6 +82,7 @@ export default function LibraryPage() {
               item={item}
               index={index}
               queue={allHits.map((i) => i.id)}
+              showPlayButton={false}
               className="w-40 shrink-0 snap-start lg:w-48"
             />
           ))}
@@ -101,16 +103,17 @@ export default function LibraryPage() {
               item={item}
               index={index}
               queue={special.map((i) => i.id)}
+              showPlayButton={false}
               className="w-40 shrink-0 snap-start lg:w-48"
             />
           ))}
         </div>
       </Container>
 
-      {/* ---- Ambient Music ---- */}
+      {/* ---- Categories ---- */}
       <Container className="pt-7 lg:pt-10">
         <SectionHeader
-          title={t("ambientMusic")}
+          title="Categories"
           href="/library/ambient"
           action={t("seeAll")}
         />

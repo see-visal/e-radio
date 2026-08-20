@@ -29,7 +29,7 @@ export function OnAirCard({
   return (
     <>
       <div
-        className={cn(
+      className={cn(
           "group relative block animate-fade-up overflow-hidden rounded-3xl",
           "transition-transform duration-500 ease-spring hover:-translate-y-1",
           className,

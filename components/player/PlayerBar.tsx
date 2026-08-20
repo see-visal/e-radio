@@ -58,6 +58,7 @@ export function PlayerBar() {
                 gradient={current.cover}
                 pattern={current.pattern}
                 seed={current.id}
+                imageSrc={current.imageSrc}
                 rounded="rounded-xl"
                 className="h-13 w-13"
               />

@@ -169,7 +169,5 @@ export function getProgram(id: string): Program | undefined {
   return programById.get(id);
 }
 
-export const livePrograms = programs.filter((p) => p.isLive);
-
 /** The card the Discover screen opens with. */
 export const onAirProgram = programs[0];

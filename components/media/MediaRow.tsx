@@ -29,6 +29,10 @@ export function MediaRow({
   badge,
   href,
   className,
+  artworkClassName,
+  titleClassName,
+  subtitleClassName,
+  menuButtonClassName,
 }: {
   item: Playable;
   queue?: string[];
@@ -40,6 +44,10 @@ export function MediaRow({
   badge?: React.ReactNode;
   href?: string;
   className?: string;
+  artworkClassName?: string;
+  titleClassName?: string;
+  subtitleClassName?: string;
+  menuButtonClassName?: string;
 }) {
   const { play, toggle, current, isPlaying, loading } = usePlayer();
   const [shareOpen, setShareOpen] = useState(false);
@@ -71,19 +79,19 @@ export function MediaRow({
             seed={item.id}
             imageSrc={item.imageSrc}
             rounded="rounded-xl"
-              className="h-12 w-12"
+              className={cn("h-12 w-12", artworkClassName)}
             />
             {badge}
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1.5 text-[14px] font-semibold text-ink">
+            <p className={cn("flex items-center gap-1.5 text-[14px] font-semibold text-ink", titleClassName)}>
               <span className="truncate">{item.title}</span>
               {isCurrent && isPlaying && (
                 <Equalizer bars={3} className="h-2.5 shrink-0 text-brand-600" />
               )}
             </p>
-            <p className="truncate text-[11.5px] text-ink-faint">{item.subtitle}</p>
+            <p className={cn("truncate text-[11.5px] text-ink-faint", subtitleClassName)}>{item.subtitle}</p>
           </div>
 
           {showPlayButton && (
@@ -114,7 +122,7 @@ export function MediaRow({
           )}
         </Link>
 
-        <MoreMenu items={menu} />
+        <MoreMenu items={menu} buttonClassName={menuButtonClassName} />
       </div>
 
       <ShareSheet

@@ -18,6 +18,7 @@ export default function NotificationSettingsPage() {
     setAllowNotifications,
     mutedSources,
     muteSource,
+    unmuteSource,
     showToast,
   } = useApp();
 
@@ -66,7 +67,8 @@ export default function NotificationSettingsPage() {
                           muteSource(source);
                           showToast(`Turned off ${source}`);
                         } else {
-                          showToast("Unmuting is not wired up in this mockup");
+                          unmuteSource(source);
+                          showToast(`Turned on ${source}`);
                         }
                       }}
                       label={source}
